@@ -15,17 +15,17 @@ public interface EndpointHitRepository extends JpaRepository<EndpointHit, Long> 
             "WHERE timestamp BETWEEN :start AND :end " +
             "AND uri IN (:uris) " +
             "GROUP BY app, uri", nativeQuery = true)
-    List<ViewStatsProjection> getStatsWithUris(@Param("start")LocalDateTime start,
-                                       @Param("end") LocalDateTime end,
-                                       @Param("uris") List<String> uris,
-                                       @Param("uniqueIp") boolean uniqueIp);
+    List<ViewStatsProjection> getStatsWithUris(@Param("start") LocalDateTime start,
+                                               @Param("end") LocalDateTime end,
+                                               @Param("uris") List<String> uris,
+                                               @Param("uniqueIp") boolean uniqueIp);
 
     @Query(value = "SELECT app, uri, CASE " +
             "WHEN :uniqueIp = true THEN COUNT(DISTINCT ip) ELSE COUNT(*) " +
             "END AS hits FROM endpoint_hits " +
             "WHERE timestamp BETWEEN :start AND :end " +
             "GROUP BY app, uri", nativeQuery = true)
-    List<ViewStatsProjection> getStatsWithoutUris(@Param("start")LocalDateTime start,
+    List<ViewStatsProjection> getStatsWithoutUris(@Param("start") LocalDateTime start,
                                                   @Param("end") LocalDateTime end,
                                                   @Param("uniqueIp") boolean uniqueIp);
 }

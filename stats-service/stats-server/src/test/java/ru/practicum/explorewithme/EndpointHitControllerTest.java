@@ -65,10 +65,10 @@ public class EndpointHitControllerTest {
         when(endpointHitService.getStats(start, end, uris, unique)).thenReturn(statsResponse);
 
         mockMvc.perform(get("/stats")
-                .param("start", "2026-12-06 00:00:00")
-                .param("end", "2026-12-07 00:00:00")
-                .param("uris", "/test")
-                .param("unique", "false"))
+                        .param("start", "2026-12-06 00:00:00")
+                        .param("end", "2026-12-07 00:00:00")
+                        .param("uris", "/test")
+                        .param("unique", "false"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(1))
                 .andExpect(jsonPath("$[0].app").value("test-app"))
@@ -86,9 +86,9 @@ public class EndpointHitControllerTest {
         when(endpointHitService.getStats(start, end, null, false)).thenReturn(statsResponse);
 
         mockMvc.perform(get("/stats")
-                .param("start", "2026-12-06 00:00:00")
-                .param("end", "2026-12-07 00:00:00")
-                .param("unique", "false"))
+                        .param("start", "2026-12-06 00:00:00")
+                        .param("end", "2026-12-07 00:00:00")
+                        .param("unique", "false"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(1))
                 .andExpect(jsonPath("$[0].app").value("test-app"))
