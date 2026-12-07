@@ -14,7 +14,8 @@ public interface EndpointHitRepository extends JpaRepository<EndpointHit, Long> 
             "END AS hits FROM endpoint_hits " +
             "WHERE timestamp BETWEEN :start AND :end " +
             "AND uri IN (:uris) " +
-            "GROUP BY app, uri", nativeQuery = true)
+            "GROUP BY app, uri " +
+            "ORDER BY hits DESC", nativeQuery = true)
     List<ViewStatsProjection> getStatsWithUris(@Param("start") LocalDateTime start,
                                                @Param("end") LocalDateTime end,
                                                @Param("uris") List<String> uris,
@@ -24,7 +25,8 @@ public interface EndpointHitRepository extends JpaRepository<EndpointHit, Long> 
             "WHEN :uniqueIp = true THEN COUNT(DISTINCT ip) ELSE COUNT(*) " +
             "END AS hits FROM endpoint_hits " +
             "WHERE timestamp BETWEEN :start AND :end " +
-            "GROUP BY app, uri", nativeQuery = true)
+            "GROUP BY app, uri " +
+            "ORDER BY hits DESC", nativeQuery = true)
     List<ViewStatsProjection> getStatsWithoutUris(@Param("start") LocalDateTime start,
                                                   @Param("end") LocalDateTime end,
                                                   @Param("uniqueIp") boolean uniqueIp);
